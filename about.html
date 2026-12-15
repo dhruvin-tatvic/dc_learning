@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Editorial Standards — The Chronicle Express</title>
+  <meta name="description" content="Masthead, editorial verification standards, corrections policy, and reader news tips." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-type="about" data-page-section="about">
+  <div class="utility-bar">
+    <div class="container utility-bar-inner">
+      <div class="utility-left">
+        <span id="header-date"></span>
+        <span class="edition-pill">About &amp; Trust</span>
+      </div>
+      <div class="utility-right">
+        <a href="search.html#saved">Saved (<span data-saved-count>0</span>)</a>
+        <a href="subscribe.html" class="btn-subscribe-sm">Subscribe</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container">
+      <a href="index.html" class="masthead-brand">
+        <h1 class="masthead-title">THE CHRONICLE <span>EXPRESS</span></h1>
+        <p class="masthead-tagline">Journalism of Clarity &amp; Public Interest</p>
+      </a>
+    </div>
+  </header>
+
+  <nav class="primary-nav" aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-analytics-event="nav_click" data-analytics-label="nav_home">Home</a></li>
+        <li><a href="india.html" data-analytics-event="nav_click" data-analytics-label="nav_india">India</a></li>
+        <li><a href="business.html" data-analytics-event="nav_click" data-analytics-label="nav_business">Business</a></li>
+        <li><a href="explained.html" data-analytics-event="nav_click" data-analytics-label="nav_explained">Explained</a></li>
+        <li><a href="opinion.html" data-analytics-event="nav_click" data-analytics-label="nav_opinion">Opinion</a></li>
+        <li><a href="subscribe.html" data-analytics-event="nav_click" data-analytics-label="nav_subscribe">Subscribe</a></li>
+        <li><a href="about.html" class="active" data-analytics-event="nav_click" data-analytics-label="nav_about">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="search.html" class="nav-search-link">Search &amp; Archive</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-banner">
+        <div class="breadcrumb"><a href="index.html">Home</a> / About</div>
+        <h2 class="page-title">Editorial Standards &amp; Contact</h2>
+        <p class="page-subtitle">How we report, verify facts, label opinion, and stay accountable to readers.</p>
+      </div>
+
+      <div class="home-grid">
+        <div>
+          <section style="margin-bottom:28px;">
+            <h3 style="font-family:var(--font-serif);font-size:1.35rem;margin-top:0;">Our Newsroom Charter</h3>
+            <p><strong>1. Separation of News and Opinion:</strong> Straight news and explainers rely on primary documents, named officials, and on-record interviews. Editorials and guest columns are clearly tagged under the Opinion section.</p>
+            <p><strong>2. Transparent Corrections:</strong> When a factual error occurs, we update the report promptly and append a timestamped correction note rather than silently altering the record.</p>
+            <p><strong>3. Analytics Privacy:</strong> This prototype demonstrates first-party event readiness (<code>window.dataLayer</code>) without third-party ad trackers or heavy scripts.</p>
+          </section>
+
+          <section id="contact" style="background:var(--bg-subtle);border:1px solid var(--border-light);border-radius:6px;padding:22px;">
+            <h3 style="font-family:var(--font-serif);font-size:1.25rem;margin:0 0 12px;">Contact Desk / Submit a News Tip</h3>
+            <form id="contact-form" class="form-stack">
+              <div class="form-field">
+                <label for="tip-name">Your Name</label>
+                <input type="text" id="tip-name" placeholder="Full name" required />
+              </div>
+              <div class="form-field">
+                <label for="tip-email">Email Address</label>
+                <input type="email" id="tip-email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-field">
+                <label for="tip-topic">Desk</label>
+                <select id="tip-topic">
+                  <option value="news-tip">News Tip / Civic Issue</option>
+                  <option value="correction">Request a Correction</option>
+                  <option value="explainer">Suggest an Explainer</option>
+                  <option value="letter">Letter to the Editor</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="tip-message">Message</label>
+                <textarea id="tip-message" rows="4" placeholder="Share details, public documents, or feedback..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary" style="align-self:flex-start;">Send to Newsroom</button>
+              <div id="contact-feedback" class="form-feedback" aria-live="polite"></div>
+            </form>
+          </section>
+        </div>
+
+        <aside>
+          <div class="sidebar-block">
+            <h3 class="sidebar-heading">Site Structure (9 Pages)</h3>
+            <ul class="footer-links" style="color:var(--text-secondary);">
+              <li><a href="index.html">1. Home (index.html)</a></li>
+              <li><a href="india.html">2. India (india.html)</a></li>
+              <li><a href="business.html">3. Business (business.html)</a></li>
+              <li><a href="explained.html">4. Explained (explained.html)</a></li>
+              <li><a href="opinion.html">5. Opinion (opinion.html)</a></li>
+              <li><a href="article.html?id=ind-101">6. Story Reader (article.html)</a></li>
+              <li><a href="search.html">7. Search &amp; Saved (search.html)</a></li>
+              <li><a href="subscribe.html">8. Membership (subscribe.html)</a></li>
+              <li><a href="about.html">9. About &amp; Tips (about.html)</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">The Chronicle Express</h3>
+          <p style="margin:0;color:#a3a3a3;">Accountable, reader-first digital journalism.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sections</h3>
+          <ul class="footer-links">
+            <li><a href="india.html">India</a></li>
+            <li><a href="business.html">Business</a></li>
+            <li><a href="explained.html">Explained</a></li>
+            <li><a href="opinion.html">Opinion</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Reader Tools</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="search.html">Search &amp; Saved</a></li>
+            <li><a href="subscribe.html">Subscribe</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Daily Digest</h3>
+          <form class="form-stack" data-newsletter-form="footer">
+            <input type="email" placeholder="Email address" aria-label="Email address" style="padding:8px;border-radius:3px;border:none;" required />
+            <button type="submit" class="btn-primary">Subscribe</button>
+            <div class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 The Chronicle Express</span>
+        <span>Editorial Standards</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

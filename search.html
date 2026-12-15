@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search &amp; Saved Stories — The Chronicle Express</title>
+  <meta name="description" content="Search stories by keyword or section and manage your saved reading list." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-type="search" data-page-section="search">
+  <div class="utility-bar">
+    <div class="container utility-bar-inner">
+      <div class="utility-left">
+        <span id="header-date"></span>
+        <span class="edition-pill">Archive &amp; Reading List</span>
+      </div>
+      <div class="utility-right">
+        <a href="search.html#saved">Saved (<span data-saved-count>0</span>)</a>
+        <a href="subscribe.html" class="btn-subscribe-sm">Subscribe</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container">
+      <a href="index.html" class="masthead-brand">
+        <h1 class="masthead-title">THE CHRONICLE <span>EXPRESS</span></h1>
+        <p class="masthead-tagline">Journalism of Clarity &amp; Public Interest</p>
+      </a>
+    </div>
+  </header>
+
+  <nav class="primary-nav" aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-analytics-event="nav_click" data-analytics-label="nav_home">Home</a></li>
+        <li><a href="india.html" data-analytics-event="nav_click" data-analytics-label="nav_india">India</a></li>
+        <li><a href="business.html" data-analytics-event="nav_click" data-analytics-label="nav_business">Business</a></li>
+        <li><a href="explained.html" data-analytics-event="nav_click" data-analytics-label="nav_explained">Explained</a></li>
+        <li><a href="opinion.html" data-analytics-event="nav_click" data-analytics-label="nav_opinion">Opinion</a></li>
+        <li><a href="subscribe.html" data-analytics-event="nav_click" data-analytics-label="nav_subscribe">Subscribe</a></li>
+        <li><a href="about.html" data-analytics-event="nav_click" data-analytics-label="nav_about">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="search.html" class="nav-search-link active">Search &amp; Archive</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-banner">
+        <div class="breadcrumb"><a href="index.html">Home</a> / Search &amp; Saved</div>
+        <h2 class="page-title">Search Archive &amp; Reading List</h2>
+        <p class="page-subtitle">Filter across all published stories or revisit articles saved in your browser.</p>
+      </div>
+
+      <!-- Search Controls -->
+      <section aria-label="Search Stories" style="background:var(--bg-subtle);border:1px solid var(--border-light);padding:18px;border-radius:6px;margin-bottom:26px;">
+        <form id="search-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <label for="search-input" class="sr-only">Search keyword</label>
+          <input type="search" id="search-input" placeholder="Search headlines, authors, or topics (e.g. RBI, grid, metro, DPI)..." style="flex:1 1 260px;padding:10px 12px;border:1px solid #ccc;border-radius:4px;" />
+          <label for="search-category" class="sr-only">Filter category</label>
+          <select id="search-category" style="padding:10px 12px;border:1px solid #ccc;border-radius:4px;">
+            <option value="all">All Sections</option>
+            <option value="india">India</option>
+            <option value="business">Business</option>
+            <option value="explained">Explained</option>
+            <option value="opinion">Opinion</option>
+          </select>
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
+        <div id="search-count" style="margin-top:10px;font-size:0.84rem;color:var(--text-muted);font-weight:600;"></div>
+      </section>
+
+      <section aria-label="Search Results" style="margin-bottom:40px;">
+        <div class="section-header">
+          <h3 class="section-title">Matching Stories</h3>
+        </div>
+        <div class="cards-grid-3" id="search-results-grid"></div>
+      </section>
+
+      <!-- Saved Reading List -->
+      <section id="saved" aria-label="Saved Reading List">
+        <div class="section-header">
+          <h3 class="section-title">My Saved Stories (<span data-saved-count>0</span>)</h3>
+        </div>
+        <div class="cards-grid-3" id="saved-articles-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">The Chronicle Express</h3>
+          <p style="margin:0;color:#a3a3a3;">Archive &amp; Personal Reading List.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sections</h3>
+          <ul class="footer-links">
+            <li><a href="india.html">India</a></li>
+            <li><a href="business.html">Business</a></li>
+            <li><a href="explained.html">Explained</a></li>
+            <li><a href="opinion.html">Opinion</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Reader Tools</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="subscribe.html">Subscribe</a></li>
+            <li><a href="about.html">About &amp; Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Daily Digest</h3>
+          <form class="form-stack" data-newsletter-form="footer">
+            <input type="email" placeholder="Email address" aria-label="Email address" style="padding:8px;border-radius:3px;border:none;" required />
+            <button type="submit" class="btn-primary">Subscribe</button>
+            <div class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 The Chronicle Express</span>
+        <span>Search &amp; Archive</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

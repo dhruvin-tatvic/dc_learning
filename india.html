@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India News — The Chronicle Express</title>
+  <meta name="description" content="National policy, urban infrastructure, transport, and education coverage across India." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-type="section" data-page-section="india">
+  <div class="utility-bar">
+    <div class="container utility-bar-inner">
+      <div class="utility-left">
+        <span id="header-date"></span>
+        <span class="edition-pill">Section: India</span>
+      </div>
+      <div class="utility-right">
+        <a href="search.html#saved" data-analytics-event="nav_click" data-analytics-label="utility_saved">Saved (<span data-saved-count>0</span>)</a>
+        <a href="subscribe.html" class="btn-subscribe-sm" data-analytics-event="nav_click" data-analytics-label="utility_subscribe">Subscribe</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container">
+      <a href="index.html" class="masthead-brand">
+        <h1 class="masthead-title">THE CHRONICLE <span>EXPRESS</span></h1>
+        <p class="masthead-tagline">Journalism of Clarity &amp; Public Interest</p>
+      </a>
+    </div>
+  </header>
+
+  <nav class="primary-nav" aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-analytics-event="nav_click" data-analytics-label="nav_home">Home</a></li>
+        <li><a href="india.html" class="active" data-analytics-event="nav_click" data-analytics-label="nav_india">India</a></li>
+        <li><a href="business.html" data-analytics-event="nav_click" data-analytics-label="nav_business">Business</a></li>
+        <li><a href="explained.html" data-analytics-event="nav_click" data-analytics-label="nav_explained">Explained</a></li>
+        <li><a href="opinion.html" data-analytics-event="nav_click" data-analytics-label="nav_opinion">Opinion</a></li>
+        <li><a href="subscribe.html" data-analytics-event="nav_click" data-analytics-label="nav_subscribe">Subscribe</a></li>
+        <li><a href="about.html" data-analytics-event="nav_click" data-analytics-label="nav_about">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="search.html" class="nav-search-link" data-analytics-event="nav_click" data-analytics-label="nav_search">Search &amp; Archive</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-banner">
+        <div class="breadcrumb"><a href="index.html">Home</a> / India</div>
+        <h2 class="page-title">India</h2>
+        <p class="page-subtitle">National governance, public transport, urban resilience, and higher education reporting.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" id="section-filter-tabs" aria-label="Filter by topic"></div>
+        <div>
+          <label for="section-sort" class="sr-only">Sort stories</label>
+          <select id="section-sort" style="padding:6px 10px;border:1px solid #ccc;border-radius:4px;font-size:0.85rem;">
+            <option value="latest">Latest First</option>
+            <option value="quick">Shortest Read Time</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <div class="cards-grid" id="section-articles-grid"></div>
+        <aside>
+          <div class="sidebar-block">
+            <h3 class="sidebar-heading">Most Read Across Site</h3>
+            <ol class="ranked-list" id="most-read-list"></ol>
+          </div>
+          <div class="sidebar-block">
+            <h3 class="sidebar-heading">Become a Member</h3>
+            <p style="font-size:0.88rem;color:var(--text-secondary);margin:0 0 12px;">Support independent national reporting with an ad-light digital pass.</p>
+            <a href="subscribe.html" class="btn-primary" style="display:inline-block;" data-analytics-event="nav_click" data-analytics-label="sidebar_subscribe">View Plans</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">The Chronicle Express</h3>
+          <p style="margin:0;color:#a3a3a3;">Independent national and civic journalism.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sections</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="business.html">Business</a></li>
+            <li><a href="explained.html">Explained</a></li>
+            <li><a href="opinion.html">Opinion</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Reader Tools</h3>
+          <ul class="footer-links">
+            <li><a href="search.html">Search &amp; Saved</a></li>
+            <li><a href="subscribe.html">Subscribe</a></li>
+            <li><a href="about.html">About &amp; Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Daily Digest</h3>
+          <form class="form-stack" data-newsletter-form="footer">
+            <input type="email" placeholder="Email address" aria-label="Email address" style="padding:8px;border-radius:3px;border:none;" required />
+            <button type="submit" class="btn-primary">Subscribe</button>
+            <div class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 The Chronicle Express</span>
+        <span>Section: India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

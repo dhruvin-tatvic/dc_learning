@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Chronicle Express — News, Analysis &amp; Explained</title>
+  <meta name="description" content="Independent news, business coverage, explainers, and opinion from The Chronicle Express." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsMediaOrganization",
+    "name": "The Chronicle Express",
+    "url": "index.html"
+  }
+  </script>
+</head>
+<body data-page-type="home" data-page-section="home">
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-bar-inner">
+      <div class="utility-left">
+        <span id="header-date">Tuesday, Dec 15, 2026</span>
+        <span class="edition-pill">Edition: India | Digital</span>
+      </div>
+      <div class="utility-right">
+        <a href="search.html#saved" data-analytics-event="nav_click" data-analytics-label="utility_saved">Saved (<span data-saved-count>0</span>)</a>
+        <a href="about.html" data-analytics-event="nav_click" data-analytics-label="utility_about">Editorial Standards</a>
+        <a href="subscribe.html" class="btn-subscribe-sm" data-analytics-event="nav_click" data-analytics-label="utility_subscribe">Subscribe</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="container">
+      <a href="index.html" class="masthead-brand" data-analytics-event="nav_click" data-analytics-label="masthead_home">
+        <h1 class="masthead-title">THE CHRONICLE <span>EXPRESS</span></h1>
+        <p class="masthead-tagline">Journalism of Clarity &amp; Public Interest</p>
+      </a>
+    </div>
+  </header>
+
+  <!-- Primary Navigation -->
+  <nav class="primary-nav" aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active" data-analytics-event="nav_click" data-analytics-label="nav_home">Home</a></li>
+        <li><a href="india.html" data-analytics-event="nav_click" data-analytics-label="nav_india">India</a></li>
+        <li><a href="business.html" data-analytics-event="nav_click" data-analytics-label="nav_business">Business</a></li>
+        <li><a href="explained.html" data-analytics-event="nav_click" data-analytics-label="nav_explained">Explained</a></li>
+        <li><a href="opinion.html" data-analytics-event="nav_click" data-analytics-label="nav_opinion">Opinion</a></li>
+        <li><a href="subscribe.html" data-analytics-event="nav_click" data-analytics-label="nav_subscribe">Subscribe</a></li>
+        <li><a href="about.html" data-analytics-event="nav_click" data-analytics-label="nav_about">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="search.html" class="nav-search-link" data-analytics-event="nav_click" data-analytics-label="nav_search">Search &amp; Archive</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breaking News Bar -->
+  <div class="breaking-bar" role="region" aria-label="Breaking News">
+    <div class="container breaking-inner">
+      <span class="breaking-badge">Breaking</span>
+      <div class="breaking-text">
+        <a id="breaking-link" href="article.html?id=ind-101" data-analytics-event="article_click" data-analytics-position="breaking_ticker">Loading latest headline...</a>
+      </div>
+      <div class="breaking-controls">
+        <button type="button" class="breaking-btn" id="breaking-prev" aria-label="Previous headline">&lsaquo;</button>
+        <button type="button" class="breaking-btn" id="breaking-next" aria-label="Next headline">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <div class="home-grid">
+        <!-- Primary Feed -->
+        <div>
+          <section class="lead-story" id="home-lead-story" aria-label="Lead Story"></section>
+
+          <section aria-label="Latest News">
+            <div class="section-header">
+              <h2 class="section-title">Top News &amp; Economy</h2>
+              <a href="india.html" class="section-more" data-analytics-event="nav_click" data-analytics-label="home_more_india">More India &rarr;</a>
+            </div>
+            <div class="cards-grid" id="home-latest-grid"></div>
+          </section>
+        </div>
+
+        <!-- Sidebar -->
+        <aside aria-label="Sidebar">
+          <div class="sidebar-block">
+            <h2 class="sidebar-heading">Most Read</h2>
+            <ol class="ranked-list" id="most-read-list"></ol>
+          </div>
+
+          <div class="sidebar-block" id="home-poll-widget"></div>
+
+          <div class="sidebar-block">
+            <h2 class="sidebar-heading">Morning Brief Newsletter</h2>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin:0 0 10px;">Top 5 verified stories in your inbox at 7:00 AM IST.</p>
+            <form class="form-stack" data-newsletter-form="sidebar">
+              <div class="form-field">
+                <label for="sidebar-email" class="sr-only">Email address</label>
+                <input type="email" id="sidebar-email" placeholder="you@example.com" required />
+              </div>
+              <button type="submit" class="btn-primary">Sign Up Free</button>
+              <div class="form-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Explained Highlight Band -->
+      <section class="explained-band" aria-label="Explained Spotlight">
+        <div class="section-header" style="border-top:none;padding-top:0;">
+          <div>
+            <span class="explained-pill">Chronicle Explained</span>
+            <h2 class="section-title">Deep Context Behind the Headlines</h2>
+          </div>
+          <a href="explained.html" class="section-more" data-analytics-event="nav_click" data-analytics-label="home_more_explained">All Explainers &rarr;</a>
+        </div>
+        <div class="cards-grid-3" id="home-explained-grid"></div>
+      </section>
+
+      <!-- Opinion Band -->
+      <section aria-label="Opinion and Editorial">
+        <div class="section-header">
+          <h2 class="section-title">Opinion &amp; Editorials</h2>
+          <a href="opinion.html" class="section-more" data-analytics-event="nav_click" data-analytics-label="home_more_opinion">All Columns &rarr;</a>
+        </div>
+        <div class="cards-grid-3" id="home-opinion-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">The Chronicle Express</h3>
+          <p style="margin:0;color:#a3a3a3;line-height:1.6;">A lightweight digital publisher prototype crafted for clean reading journeys, accessible navigation, and structured analytics.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sections</h3>
+          <ul class="footer-links">
+            <li><a href="india.html" data-analytics-event="nav_click" data-analytics-label="footer_india">India</a></li>
+            <li><a href="business.html" data-analytics-event="nav_click" data-analytics-label="footer_business">Business</a></li>
+            <li><a href="explained.html" data-analytics-event="nav_click" data-analytics-label="footer_explained">Explained</a></li>
+            <li><a href="opinion.html" data-analytics-event="nav_click" data-analytics-label="footer_opinion">Opinion</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Reader Tools</h3>
+          <ul class="footer-links">
+            <li><a href="search.html" data-analytics-event="nav_click" data-analytics-label="footer_search">Search Stories</a></li>
+            <li><a href="search.html#saved" data-analytics-event="nav_click" data-analytics-label="footer_saved">Saved Reading List</a></li>
+            <li><a href="subscribe.html" data-analytics-event="nav_click" data-analytics-label="footer_subscribe">Digital Membership</a></li>
+            <li><a href="about.html" data-analytics-event="nav_click" data-analytics-label="footer_about">About &amp; News Tips</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Daily Digest</h3>
+          <form class="form-stack" data-newsletter-form="footer">
+            <input type="email" placeholder="Enter email for daily brief" aria-label="Email for daily brief" style="padding:8px;border-radius:3px;border:none;" required />
+            <button type="submit" class="btn-primary">Subscribe</button>
+            <div class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 The Chronicle Express (Dummy Publisher Demo).</span>
+        <span>9 Pages &bull; Plain HTML, CSS &amp; JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

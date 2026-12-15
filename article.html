@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article — The Chronicle Express</title>
+  <meta name="description" content="Full story, key takeaways, reader poll, and discussion at The Chronicle Express." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-type="article" data-page-section="article">
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <div class="utility-bar">
+    <div class="container utility-bar-inner">
+      <div class="utility-left">
+        <span id="header-date"></span>
+        <span class="edition-pill">Story Reader</span>
+      </div>
+      <div class="utility-right">
+        <a href="search.html#saved">Saved (<span data-saved-count>0</span>)</a>
+        <a href="subscribe.html" class="btn-subscribe-sm">Subscribe</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container">
+      <a href="index.html" class="masthead-brand">
+        <h1 class="masthead-title">THE CHRONICLE <span>EXPRESS</span></h1>
+        <p class="masthead-tagline">Journalism of Clarity &amp; Public Interest</p>
+      </a>
+    </div>
+  </header>
+
+  <nav class="primary-nav" aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-analytics-event="nav_click" data-analytics-label="nav_home">Home</a></li>
+        <li><a href="india.html" data-analytics-event="nav_click" data-analytics-label="nav_india">India</a></li>
+        <li><a href="business.html" data-analytics-event="nav_click" data-analytics-label="nav_business">Business</a></li>
+        <li><a href="explained.html" data-analytics-event="nav_click" data-analytics-label="nav_explained">Explained</a></li>
+        <li><a href="opinion.html" data-analytics-event="nav_click" data-analytics-label="nav_opinion">Opinion</a></li>
+        <li><a href="subscribe.html" data-analytics-event="nav_click" data-analytics-label="nav_subscribe">Subscribe</a></li>
+        <li><a href="about.html" data-analytics-event="nav_click" data-analytics-label="nav_about">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="search.html" class="nav-search-link">Search &amp; Archive</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="article-layout">
+        <article>
+          <div class="article-header">
+            <div class="breadcrumb">
+              <a href="index.html">Home</a> / <a href="india.html" id="article-breadcrumb-cat">INDIA</a> / Story
+            </div>
+            <span class="story-kicker" id="article-kicker">INDIA</span>
+            <h2 class="article-headline" id="article-headline">Loading story...</h2>
+            <p class="article-deck" id="article-deck"></p>
+            <div class="story-meta" id="article-byline"></div>
+
+            <div class="article-toolbar" style="margin-top:14px;">
+              <div class="toolbar-group">
+                <button type="button" class="btn-outline" id="font-dec" aria-label="Decrease text size">A-</button>
+                <button type="button" class="btn-outline" id="font-inc" aria-label="Increase text size">A+</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="bookmark-btn" id="article-bookmark-btn">Save</button>
+                <button type="button" class="btn-outline" id="share-link-btn">Share Link</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="article-hero-thumb" style="margin-bottom:20px;"></div>
+
+          <div class="article-takeaways">
+            <h3>Key Takeaways</h3>
+            <ul id="article-takeaways-list"></ul>
+          </div>
+
+          <div class="article-body" id="article-body"></div>
+
+          <!-- Interactive Poll -->
+          <div class="poll-box" id="article-poll-widget"></div>
+
+          <!-- Reader Comments -->
+          <section class="comments-box" aria-label="Reader Discussion">
+            <h3 style="margin:0 0 10px;font-family:var(--font-serif);font-size:1.1rem;">Reader Comments</h3>
+            <form id="comment-form" class="form-stack">
+              <div class="form-field">
+                <label for="comment-name">Your Name</label>
+                <input type="text" id="comment-name" placeholder="e.g. Kavita Nair" required />
+              </div>
+              <div class="form-field">
+                <label for="comment-text">Add a Perspective</label>
+                <textarea id="comment-text" rows="3" placeholder="Share a constructive thought on this report..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary" style="align-self:flex-start;">Post Comment</button>
+            </form>
+            <div id="comments-list" style="margin-top:14px;"></div>
+          </section>
+
+          <!-- Related Stories -->
+          <section style="margin-top:32px;">
+            <div class="section-header">
+              <h3 class="section-title">Related Reading</h3>
+            </div>
+            <div class="cards-grid" id="related-articles-grid"></div>
+          </section>
+        </article>
+
+        <aside>
+          <div class="sidebar-block">
+            <h3 class="sidebar-heading">Most Read</h3>
+            <ol class="ranked-list" id="most-read-list"></ol>
+          </div>
+          <div class="sidebar-block">
+            <h3 class="sidebar-heading">Morning Brief</h3>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin:0 0 10px;">Enjoyed this report? Get our curated morning edition.</p>
+            <form class="form-stack" data-newsletter-form="article_sidebar">
+              <input type="email" placeholder="you@example.com" aria-label="Email" required />
+              <button type="submit" class="btn-primary">Sign Up</button>
+              <div class="form-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">The Chronicle Express</h3>
+          <p style="margin:0;color:#a3a3a3;">Independent reporting and verified analysis.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sections</h3>
+          <ul class="footer-links">
+            <li><a href="india.html">India</a></li>
+            <li><a href="business.html">Business</a></li>
+            <li><a href="explained.html">Explained</a></li>
+            <li><a href="opinion.html">Opinion</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Reader Tools</h3>
+          <ul class="footer-links">
+            <li><a href="search.html">Search &amp; Saved</a></li>
+            <li><a href="subscribe.html">Subscribe</a></li>
+            <li><a href="about.html">About &amp; Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Daily Digest</h3>
+          <form class="form-stack" data-newsletter-form="footer">
+            <input type="email" placeholder="Email address" aria-label="Email address" style="padding:8px;border-radius:3px;border:none;" required />
+            <button type="submit" class="btn-primary">Subscribe</button>
+            <div class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 The Chronicle Express</span>
+        <span>Story Reader</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

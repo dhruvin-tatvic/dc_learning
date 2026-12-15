@@ -68,12 +68,6 @@
       showToast("Removed from reading list");
     }
     setBookmarks(list);
-    if (window.ChronicleAnalytics) {
-      window.ChronicleAnalytics.track("bookmark_toggle", {
-        article_id: id,
-        label: savedNow ? "saved" : "removed"
-      });
-    }
     return savedNow;
   }
 
@@ -122,18 +116,12 @@
     return "article.html?id=" + encodeURIComponent(id);
   }
 
-  function renderStoryCard(article, positionLabel) {
+  function renderStoryCard(article) {
     var saved = isSaved(article.id);
     return (
       '<article class="story-card">' +
       '  <a href="' +
       articleUrl(article.id) +
-      '" data-analytics-event="article_click" data-article-id="' +
-      escapeHtml(article.id) +
-      '" data-analytics-category="' +
-      escapeHtml(article.category) +
-      '" data-analytics-position="' +
-      escapeHtml(positionLabel || "grid") +
       '">' +
       renderThumbSvg(article) +
       '    <h3 class="story-card-title">' +
@@ -215,11 +203,6 @@
           feedback.className = "form-feedback success";
           feedback.textContent = "Subscribed " + email + " to the Morning Brief.";
         }
-        if (window.ChronicleAnalytics) {
-          window.ChronicleAnalytics.track("newsletter_signup", {
-            label: form.dataset.newsletterForm || "footer"
-          });
-        }
         form.reset();
       });
     });
@@ -266,9 +249,7 @@
         "</span>" +
         '    <h2 class="lead-headline"><a href="' +
         articleUrl(lead.id) +
-        '" data-analytics-event="article_click" data-article-id="' +
-        escapeHtml(lead.id) +
-        '" data-analytics-position="home_hero">' +
+        '">' +
         escapeHtml(lead.title) +
         "</a></h2>" +
         '    <p class="lead-summary">' +
@@ -284,9 +265,7 @@
         "  </div>" +
         '  <a href="' +
         articleUrl(lead.id) +
-        '" data-analytics-event="article_click" data-article-id="' +
-        escapeHtml(lead.id) +
-        '" data-analytics-position="home_hero_thumb">' +
+        '">' +
         renderThumbSvg(lead) +
         "  </a>" +
         "</div>";
@@ -339,9 +318,7 @@
         return (
           '<li><a href="' +
           articleUrl(a.id) +
-          '" data-analytics-event="article_click" data-article-id="' +
-          escapeHtml(a.id) +
-          '" data-analytics-position="most_read">' +
+          '">' +
           escapeHtml(a.title) +
           "</a></li>"
         );
@@ -389,12 +366,6 @@
         tabsContainer.querySelectorAll(".filter-tab").forEach(function (b) {
           b.classList.toggle("active", b.dataset.topic === activeTopic);
         });
-        if (window.ChronicleAnalytics) {
-          window.ChronicleAnalytics.track("filter_select", {
-            category: category,
-            label: activeTopic
-          });
-        }
         renderList();
       });
     }
@@ -504,18 +475,12 @@
       incBtn.addEventListener("click", function () {
         fontSize = Math.min(1.36, +(fontSize + 0.08).toFixed(2));
         bodyEl.style.fontSize = fontSize + "rem";
-        if (window.ChronicleAnalytics) {
-          window.ChronicleAnalytics.track("engagement_action", { label: "font_increase", article_id: article.id });
-        }
       });
     }
     if (decBtn && bodyEl) {
       decBtn.addEventListener("click", function () {
         fontSize = Math.max(0.92, +(fontSize - 0.08).toFixed(2));
         bodyEl.style.fontSize = fontSize + "rem";
-        if (window.ChronicleAnalytics) {
-          window.ChronicleAnalytics.track("engagement_action", { label: "font_decrease", article_id: article.id });
-        }
       });
     }
 
@@ -527,12 +492,6 @@
           navigator.clipboard.writeText(window.location.href).catch(function () {});
         }
         showToast("Article link copied");
-        if (window.ChronicleAnalytics) {
-          window.ChronicleAnalytics.track("share_click", {
-            article_id: article.id,
-            label: "copy_link"
-          });
-        }
       });
     }
 
@@ -623,9 +582,6 @@
       try {
         localStorage.setItem(POLL_KEY, votedId);
       } catch (e) {}
-      if (window.ChronicleAnalytics) {
-        window.ChronicleAnalytics.track("engagement_action", { label: "poll_vote:" + votedId });
-      }
       render();
     });
 
@@ -692,12 +648,6 @@
         text: text,
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       });
-      if (window.ChronicleAnalytics) {
-        window.ChronicleAnalytics.track("engagement_action", {
-          label: "comment_submit",
-          article_id: articleId
-        });
-      }
       form.reset();
       showToast("Comment posted");
       renderComments();
@@ -734,7 +684,7 @@
     var params = new URLSearchParams(window.location.search);
     if (params.get("q") && input) input.value = params.get("q");
 
-    function runSearch(logAnalytics) {
+    function runSearch() {
       var q = ((input && input.value) || "").trim().toLowerCase();
       var cat = (catSelect && catSelect.value) || "all";
 
@@ -756,27 +706,19 @@
             ? matches.map(function (a, i) { return renderStoryCard(a, "search_" + (i + 1)); }).join("")
             : '<p style="color:var(--text-muted);">No stories matched your search. Try keywords like <em>grid</em>, <em>RBI</em>, <em>metro</em>, or <em>DPI</em>.</p>';
       }
-
-      if (logAnalytics && window.ChronicleAnalytics) {
-        window.ChronicleAnalytics.track("search_query", {
-          query: q || "(empty)",
-          category: cat,
-          results_count: matches.length
-        });
-      }
     }
 
     if (form) {
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        runSearch(true);
+        runSearch();
       });
     }
     if (catSelect) {
-      catSelect.addEventListener("change", function () { runSearch(true); });
+      catSelect.addEventListener("change", function () { runSearch(); });
     }
 
-    runSearch(false);
+    runSearch();
     renderSavedList();
   }
 
@@ -805,11 +747,6 @@
       billingToggle.addEventListener("change", function () {
         isAnnual = billingToggle.checked;
         updatePrices();
-        if (window.ChronicleAnalytics) {
-          window.ChronicleAnalytics.track("subscription_step", {
-            label: isAnnual ? "cycle_annual" : "cycle_monthly"
-          });
-        }
       });
       updatePrices();
     }
@@ -821,11 +758,6 @@
           c.classList.toggle("selected", c.dataset.planName === planName);
         });
         if (selectedPlanInput) selectedPlanInput.value = planName;
-        if (window.ChronicleAnalytics) {
-          window.ChronicleAnalytics.track("subscription_step", {
-            label: "select_plan:" + planName
-          });
-        }
       });
     });
 
@@ -849,11 +781,6 @@
           " (" +
           (isAnnual ? "Annual" : "Monthly") +
           ") has been registered (demo mode).";
-        if (window.ChronicleAnalytics) {
-          window.ChronicleAnalytics.track("subscription_step", {
-            label: "submit:" + plan
-          });
-        }
         form.reset();
       });
     }
@@ -877,9 +804,6 @@
       }
       feedback.className = "form-feedback success";
       feedback.textContent = "Thank you, " + name + ". Our editorial desk has logged your submission (Ref #" + Math.floor(1000 + Math.random() * 9000) + ").";
-      if (window.ChronicleAnalytics) {
-        window.ChronicleAnalytics.track("engagement_action", { label: "news_tip_submit" });
-      }
       form.reset();
     });
   }

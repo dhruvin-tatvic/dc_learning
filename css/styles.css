@@ -938,72 +938,6 @@ button, input, select, textarea {
   opacity: 1;
 }
 
-/* Analytics Ready Inspector Pill (Minimal, Non-Intrusive) */
-.analytics-inspector {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  z-index: 1100;
-  font-size: 0.78rem;
-}
-
-.analytics-toggle {
-  background: #111827;
-  color: #f9fafb;
-  border: 1px solid #374151;
-  border-radius: 20px;
-  padding: 6px 12px;
-  cursor: pointer;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-.analytics-drawer {
-  display: none;
-  width: 340px;
-  max-height: 300px;
-  background: #111827;
-  color: #e5e7eb;
-  border: 1px solid #374151;
-  border-radius: 6px;
-  margin-bottom: 8px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
-
-.analytics-drawer.open {
-  display: flex;
-  flex-direction: column;
-}
-
-.analytics-drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 10px;
-  background: #1f2937;
-  border-bottom: 1px solid #374151;
-  font-weight: 700;
-}
-
-.analytics-log {
-  padding: 8px 10px;
-  overflow-y: auto;
-  max-height: 240px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.72rem;
-}
-
-.analytics-event-row {
-  padding: 5px 0;
-  border-bottom: 1px solid #1f2937;
-}
-
-.analytics-event-name {
-  color: #34d399;
-  font-weight: 700;
-}
-
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .home-grid,
@@ -1052,7 +986,4 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
 
-  .analytics-drawer {
-    width: calc(100vw - 28px);
-  }
 }
